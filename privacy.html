@@ -72,6 +72,16 @@
   .foot .cp{ color:var(--text-faint); font-size:12.5px; }
   @media (max-width:520px){ .brand .sub{ display:none; } .back span{ display:none; } .back{ padding:8px 11px; } }
   @media (prefers-reduced-motion:reduce){ *{ animation:none!important; scroll-behavior:auto!important; } }
+  .lang-index{ display:flex; flex-wrap:wrap; gap:6px 16px; margin:18px 0 0; font-size:13px; }
+  .lang-index a{ color:var(--text-dim); text-decoration:none; border-bottom:1px solid var(--hair); padding-bottom:1px; }
+  .lang-index a:hover{ color:var(--text); border-bottom-color:var(--text); }
+  .langsep[id], h1[id]{ scroll-margin-top:84px; }
+  /* 本文は Noto Sans JP（谚文が無い）なので、韓国語の区間だけ字体を替える。keep-all = 語の途中で折らない */
+  /* 見出し（.dtitle・.faq h2 など）は var(--font-display) を使うので、変数ごと差し替える（* で上書きすると .faq h2 に負ける） */
+  [lang="ko"]{ --font-body:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    --font-display:'Manrope',"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    font-family:var(--font-body); word-break:keep-all; }
+  [lang="fr"],[lang="es"],[lang="it"],[lang="de"]{ overflow-wrap:break-word; hyphens:auto; }
 </style>
 </head>
 <body>
@@ -92,8 +102,9 @@
 
 <main class="wrap">
   <div class="eyebrow"><span class="dot"></span>プライバシー / Privacy</div>
-  <h1>プライバシーポリシー</h1>
+  <h1 id="ja">プライバシーポリシー</h1>
   <p class="updated">最終更新日：2026年9月17日</p>
+  <nav class="lang-index" aria-label="Language"><a href="#ja" lang="ja">日本語</a><a href="#en" lang="en">English</a><a href="#ko" lang="ko">한국어</a><a href="#fr" lang="fr">Français</a><a href="#es" lang="es">Español</a><a href="#it" lang="it">Italiano</a><a href="#de" lang="de">Deutsch</a></nav>
 
   <div class="doc">
     <p>Atelier（以下「本アプリ」）は、写真の編集処理を<strong>すべて端末内（完全オフライン）</strong>で行います。本アプリは、ユーザーのプライバシーを最優先に設計されています。</p>
@@ -102,10 +113,10 @@
     <p>本アプリは、個人を特定できる情報を含め、<strong>いかなるユーザーデータも収集・送信・保存しません</strong>。本アプリは<strong>編集の処理では通信しません</strong>。通信するのは、アプリ内課金で App Store とやりとりするとき（価格の表示、購入・復元、購入状態の確認）だけです。解析ツール・広告・サードパーティ SDK・ユーザーアカウントもありません。</p>
 
     <h2>写真について</h2>
-    <p>選択した写真は、Apple の端末内フレームワーク（Vision、Core Image）を用いて<strong>端末内でのみ</strong>処理され、外部に送信されることは一切ありません。「AI構図」などの解析もすべて端末内で行われ、サーバーや第三者のAIは使用しません。編集後の画像を保存する際は、写真ライブラリへの<strong>「追加のみ」</strong>の権限で新規ファイルを書き込みます。既存の写真を読み取り・変更・削除することはありません。取り込んだファイル（.cube LUT やロゴなど）はアプリ内にのみ保存され、送信されません。</p>
+    <p>選択した写真は、Apple の端末内フレームワーク（Vision、Core Image）を用いて<strong>端末内でのみ</strong>処理され、外部に送信されることは一切ありません。「AI おまかせ構図」などの解析もすべて端末内で行われ、サーバーや第三者のAIは使用しません。編集後の画像を保存する際は、写真ライブラリへの<strong>「追加のみ」</strong>の権限で新規ファイルを書き込みます。既存の写真を読み取り・変更・削除することはありません。取り込んだファイル（.cube LUT やロゴなど）はアプリ内にのみ保存され、送信されません。</p>
 
     <h2>顔データについて</h2>
-    <p>一部の任意機能（美顔・レタッチ、メイク、および顔を考慮した「AI構図」）は、Apple の端末内 Vision フレームワークを用いて、編集中の写真に含まれる顔の位置や顔のランドマーク（目・口・輪郭などの位置）を検出します。これは、選択した効果を適切な部位に適用し、構図を提案するためだけに使用されます。<strong>顔データの収集・保存・送信・共有は一切行いません。</strong>本アプリは顔の認識や本人特定を行わず、生体認証テンプレートや顔の特徴量（フェイスプリント）を作成することもなく、顔の検出に通信を使うこともありません。顔の検出はすべて編集中の端末メモリ内で行われ、編集終了時に直ちに破棄されます。ディスクへの保存や、Apple・当社・第三者への送信は一切ありません。保持期間：なし。</p>
+    <p>一部の任意機能（美顔・レタッチ、メイク、および顔を考慮した「AI おまかせ構図」）は、Apple の端末内 Vision フレームワークを用いて、編集中の写真に含まれる顔の位置や顔のランドマーク（目・口・輪郭などの位置）を検出します。これは、選択した効果を適切な部位に適用し、構図を提案するためだけに使用されます。<strong>顔データの収集・保存・送信・共有は一切行いません。</strong>本アプリは顔の認識や本人特定を行わず、生体認証テンプレートや顔の特徴量（フェイスプリント）を作成することもなく、顔の検出に通信を使うこともありません。顔の検出はすべて編集中の端末メモリ内で行われ、編集終了時に直ちに破棄されます。ディスクへの保存や、Apple・当社・第三者への送信は一切ありません。保持期間：なし。</p>
 
     <h2>権限について</h2>
     <ul>
@@ -125,7 +136,7 @@
     <h2>お問い合わせ</h2>
     <p>ご質問は <a href="mailto:contact@glspace.co.jp">contact@glspace.co.jp</a> までご連絡ください。</p>
 
-    <div class="langsep"><span>English</span></div>
+    <div class="langsep" id="en"><span>English</span></div>
 
     <p class="dtitle">Privacy Policy</p>
     <p class="updated" style="margin-bottom:1.4em;">Last updated: September 17, 2026</p>
@@ -136,10 +147,10 @@
     <p>The App <strong>does not collect, transmit, or store any user data</strong>, including personally identifiable information. The App <strong>does not use the network for editing</strong>; it only communicates with the App Store for in-app purchases (showing the price, purchasing, restoring, and checking purchase status). There are no analytics, no advertising, no third-party SDKs, and no user accounts.</p>
 
     <h2>Photos</h2>
-    <p>Photos you choose are processed <strong>only on your device</strong> using Apple’s on-device frameworks (Vision, Core Image) and are never sent anywhere. Features such as “AI Compose” run entirely on-device; there is <strong>no server-side and no third-party AI</strong>. When you save an edited image, the App uses <strong>add-only</strong> access to your Photo Library to write the new file. It does not read, modify, or delete your existing photos. Files you import (such as .cube LUTs or logos) are stored only in the app and are never uploaded.</p>
+    <p>Photos you choose are processed <strong>only on your device</strong> using Apple’s on-device frameworks (Vision, Core Image) and are never sent anywhere. Features such as “AI auto-recompose” run entirely on-device; there is <strong>no server-side and no third-party AI</strong>. When you save an edited image, the App uses <strong>add-only</strong> access to your Photo Library to write the new file. It does not read, modify, or delete your existing photos. Files you import (such as .cube LUTs or logos) are stored only in the app and are never uploaded.</p>
 
     <h2>Face Data</h2>
-    <p>Some optional editing features — Beauty/Retouch, Makeup, and face-aware “AI Compose” — use Apple’s on-device Vision framework to detect the location of faces and facial landmarks (such as the position of the eyes, mouth, and face outline) within the photo you are editing. This is used solely to apply the effect you selected to the correct facial regions and to suggest a crop. <strong>No face data is collected, stored, transmitted, or shared.</strong> The App does not perform facial recognition or identification, does not create any biometric template or face print, and never uses the network for face detection. All face detection runs in device memory during editing and is discarded immediately when you finish; nothing is ever written to disk or sent to Apple, us, or any third party. Retention period: none.</p>
+    <p>Some optional editing features — Beauty/Retouch, Makeup, and face-aware “AI auto-recompose” — use Apple’s on-device Vision framework to detect the location of faces and facial landmarks (such as the position of the eyes, mouth, and face outline) within the photo you are editing. This is used solely to apply the effect you selected to the correct facial regions and to suggest a crop. <strong>No face data is collected, stored, transmitted, or shared.</strong> The App does not perform facial recognition or identification, does not create any biometric template or face print, and never uses the network for face detection. All face detection runs in device memory during editing and is discarded immediately when you finish; nothing is ever written to disk or sent to Apple, us, or any third party. Retention period: none.</p>
 
     <h2>Permissions</h2>
     <ul>
@@ -158,6 +169,187 @@
 
     <h2>Contact</h2>
     <p>For questions, contact <a href="mailto:contact@glspace.co.jp">contact@glspace.co.jp</a>.</p>
+
+
+<div class="langsep" id="ko"><span>한국어</span></div>
+<div lang="ko">
+
+    <p class="dtitle">개인정보 처리방침</p>
+    <p class="updated" style="margin-bottom:1.4em;">최종 업데이트: 2026년 9월 17일</p>
+
+    <p>Atelier(이하 “앱”)는 모든 사진 편집을 <strong>전적으로 기기에서(완전히 오프라인으로)</strong> 수행합니다. 이 앱은 사용자의 개인정보 보호를 최우선으로 설계되었습니다.</p>
+
+    <h2>수집하는 정보</h2>
+    <p>앱은 개인 식별 정보를 포함하여 <strong>어떠한 사용자 데이터도 수집, 전송 또는 저장하지 않습니다</strong>. 앱은 <strong>편집에 네트워크를 사용하지 않으며</strong>, 앱 내 구입(가격 표시, 구입, 복원, 구입 상태 확인)을 위해서만 App Store와 통신합니다. 분석 도구, 광고, 타사 SDK, 사용자 계정은 없습니다.</p>
+
+    <h2>사진</h2>
+    <p>선택한 사진은 Apple의 기기 내 프레임워크(Vision, Core Image)를 사용하여 <strong>기기에서만</strong> 처리되며 어디로도 전송되지 않습니다. “AI 자동 구도” 등의 기능은 전적으로 기기에서 실행되며, <strong>서버 측 처리나 타사 AI는 없습니다</strong>. 편집한 이미지를 저장할 때 앱은 사진 보관함에 대한 <strong>추가 전용</strong> 접근 권한을 사용하여 새 파일을 기록합니다. 기존 사진을 읽거나 수정하거나 삭제하지 않습니다. 가져온 파일(.cube LUT, 로고 등)은 앱 안에만 저장되며 업로드되지 않습니다.</p>
+
+    <h2>얼굴 데이터</h2>
+    <p>일부 선택적 편집 기능(뷰티/리터치, 메이크업, 얼굴을 고려하는 “AI 자동 구도”)은 Apple의 기기 내 Vision 프레임워크를 사용하여 편집 중인 사진에서 얼굴의 위치와 얼굴 특징점(눈, 입의 위치, 얼굴 윤곽 등)을 감지합니다. 이는 선택한 효과를 올바른 얼굴 부위에 적용하고 자르기를 제안하는 용도로만 사용됩니다. <strong>얼굴 데이터는 수집, 저장, 전송 또는 공유되지 않습니다.</strong> 앱은 얼굴 인식이나 신원 확인을 수행하지 않고, 생체 인식 템플릿이나 얼굴 특징 정보(face print)를 생성하지 않으며, 얼굴 감지에 네트워크를 사용하지 않습니다. 모든 얼굴 감지는 편집 중 기기 메모리에서 실행되며 편집을 마치면 즉시 폐기됩니다. 디스크에 기록되거나 Apple, 당사 또는 제3자에게 전송되는 일은 없습니다. 보존 기간: 없음.</p>
+
+    <h2>권한</h2>
+    <ul>
+      <li><strong>사진 선택</strong>: 시스템 사진 선택기(PHPicker)를 사용하므로 보관함 접근 권한이 필요하지 않습니다.</li>
+      <li><strong>사진 보관함(추가 전용)</strong>: 편집 결과를 저장하는 용도로만 사용됩니다.</li>
+    </ul>
+
+    <h2>구입</h2>
+    <p>앱은 선택 사항인 1회성 앱 내 구입(Atelier Pro)을 제공합니다. 구입 및 교환 코드는 App Store(StoreKit)를 통해 전적으로 Apple이 처리하며, 앱은 사용자의 결제 정보나 거래에 관한 어떠한 개인 데이터도 수집하거나 수신하지 않습니다.</p>
+
+    <h2>아동의 개인정보 보호</h2>
+    <p>앱은 사용자 데이터를 수집하지 않으므로 아동을 포함한 모든 사용자에게 안전합니다.</p>
+
+    <h2>본 방침의 변경</h2>
+    <p>본 방침은 필요에 따라 업데이트될 수 있습니다. 중요한 변경 사항은 이 페이지에 공지됩니다.</p>
+
+    <h2>문의</h2>
+    <p>문의 사항은 <a href="mailto:contact@glspace.co.jp">contact@glspace.co.jp</a>로 연락하세요.</p>
+</div>
+
+<div class="langsep" id="fr"><span>Français</span></div>
+<div lang="fr">
+
+    <p class="dtitle">Politique de confidentialité</p>
+    <p class="updated" style="margin-bottom:1.4em;">Dernière mise à jour : 17 septembre 2026</p>
+
+    <p>Atelier (l’« App ») effectue toutes les retouches photo <strong>entièrement sur votre appareil (totalement hors ligne)</strong>. L’App est conçue en faisant de votre vie privée la priorité absolue.</p>
+
+    <h2>Informations que nous collectons</h2>
+    <p>L’App <strong>ne collecte, ne transmet ni ne stocke aucune donnée utilisateur</strong>, y compris les informations permettant de vous identifier personnellement. L’App <strong>n’utilise pas le réseau pour l’édition</strong> ; elle communique uniquement avec l’App Store pour les achats intégrés (affichage du prix, achat, restauration et vérification de l’état de l’achat). Il n’y a ni outil d’analyse, ni publicité, ni SDK tiers, ni compte utilisateur.</p>
+
+    <h2>Photos</h2>
+    <p>Les photos que vous choisissez sont traitées <strong>uniquement sur votre appareil</strong> à l’aide des frameworks d’Apple exécutés sur l’appareil (Vision, Core Image) et ne sont jamais envoyées nulle part. Les fonctionnalités telles que « Recomposition auto IA » s’exécutent entièrement sur l’appareil ; il n’y a <strong>ni traitement côté serveur, ni IA tierce</strong>. Lorsque vous enregistrez une image retouchée, l’App utilise un accès <strong>en ajout seul</strong> à votre photothèque pour écrire le nouveau fichier. Elle ne lit, ne modifie ni ne supprime vos photos existantes. Les fichiers que vous importez (comme des LUT .cube ou des logos) sont stockés uniquement dans l’app et ne sont jamais téléversés.</p>
+
+    <h2>Données faciales</h2>
+    <p>Certaines fonctionnalités d’édition facultatives — Beauté/Retouche, Maquillage et la « Recomposition auto IA » tenant compte des visages — utilisent le framework Vision d’Apple, exécuté sur l’appareil, pour détecter l’emplacement des visages et des points caractéristiques du visage (comme la position des yeux, de la bouche et le contour du visage) dans la photo que vous retouchez. Cela sert uniquement à appliquer l’effet que vous avez sélectionné aux bonnes zones du visage et à suggérer un recadrage. <strong>Aucune donnée faciale n’est collectée, stockée, transmise ni partagée.</strong> L’App n’effectue ni reconnaissance ni identification faciale, ne crée aucun modèle biométrique ni empreinte faciale, et n’utilise jamais le réseau pour la détection des visages. Toute la détection des visages s’effectue dans la mémoire de l’appareil pendant l’édition et est supprimée immédiatement lorsque vous avez terminé ; rien n’est jamais écrit sur le disque ni envoyé à Apple, à nous ou à un tiers. Durée de conservation : aucune.</p>
+
+    <h2>Autorisations</h2>
+    <ul>
+      <li><strong>Choix des photos</strong> : utilise le sélecteur de photos du système (PHPicker) ; aucune autorisation d’accès à la photothèque n’est donc nécessaire.</li>
+      <li><strong>Photothèque (ajout seul)</strong> : utilisée uniquement pour enregistrer le résultat de vos retouches.</li>
+    </ul>
+
+    <h2>Achats</h2>
+    <p>L’App propose un achat intégré unique et facultatif (Atelier Pro). Les achats et l’utilisation éventuelle de codes sont entièrement gérés par Apple via l’App Store (StoreKit) ; l’App ne collecte ni ne reçoit vos informations de paiement ni aucune donnée personnelle liée à la transaction.</p>
+
+    <h2>Confidentialité des enfants</h2>
+    <p>Comme l’App ne collecte aucune donnée utilisateur, elle peut être utilisée en toute sécurité par tous, y compris par les enfants.</p>
+
+    <h2>Modifications de cette politique</h2>
+    <p>Cette politique peut être mise à jour si nécessaire. Les modifications importantes seront annoncées sur cette page.</p>
+
+    <h2>Contact</h2>
+    <p>Pour toute question, contactez <a href="mailto:contact@glspace.co.jp">contact@glspace.co.jp</a>.</p>
+</div>
+
+<div class="langsep" id="es"><span>Español</span></div>
+<div lang="es">
+
+    <p class="dtitle">Política de privacidad</p>
+    <p class="updated" style="margin-bottom:1.4em;">Última actualización: 17 de septiembre de 2026</p>
+
+    <p>Atelier (la “App”) realiza toda la edición de fotos <strong>íntegramente en tu dispositivo (totalmente sin conexión)</strong>. La App está diseñada con tu privacidad como máxima prioridad.</p>
+
+    <h2>Información que recopilamos</h2>
+    <p>La App <strong>no recopila, transmite ni almacena ningún dato de usuario</strong>, incluida la información de identificación personal. La App <strong>no usa la red para editar</strong>; solo se comunica con el App Store para las compras dentro de la app (mostrar el precio, comprar, restaurar y comprobar el estado de la compra). No hay analíticas, ni publicidad, ni SDK de terceros, ni cuentas de usuario.</p>
+
+    <h2>Fotos</h2>
+    <p>Las fotos que eliges se procesan <strong>solo en tu dispositivo</strong> mediante los frameworks de Apple que funcionan en el dispositivo (Vision, Core Image) y nunca se envían a ningún lugar. Funciones como “Reencuadre con IA” se ejecutan íntegramente en el dispositivo; <strong>no hay IA en servidores ni IA de terceros</strong>. Cuando guardas una imagen editada, la App usa un acceso de <strong>solo añadir</strong> a tu fototeca para escribir el archivo nuevo. No lee, modifica ni elimina tus fotos existentes. Los archivos que importas (como LUT .cube o logos) se almacenan solo en la app y nunca se suben.</p>
+
+    <h2>Datos faciales</h2>
+    <p>Algunas funciones de edición opcionales —Belleza/Retoque, Maquillaje y el “Reencuadre con IA” que tiene en cuenta los rostros— usan el framework Vision de Apple en el dispositivo para detectar la ubicación de los rostros y de los puntos de referencia faciales (como la posición de los ojos, la boca y el contorno de la cara) en la foto que estás editando. Esto se usa únicamente para aplicar el efecto que seleccionaste a las zonas correctas del rostro y para sugerir un recorte. <strong>No se recopila, almacena, transmite ni comparte ningún dato facial.</strong> La App no realiza reconocimiento ni identificación facial, no crea ninguna plantilla biométrica ni huella facial, y nunca usa la red para la detección de rostros. Toda la detección de rostros se ejecuta en la memoria del dispositivo durante la edición y se descarta de inmediato cuando terminas; nunca se escribe nada en el disco ni se envía a Apple, a nosotros ni a ningún tercero. Periodo de conservación: ninguno.</p>
+
+    <h2>Permisos</h2>
+    <ul>
+      <li><strong>Elegir fotos</strong>: usa el selector de fotos del sistema (PHPicker), por lo que no se necesita permiso de acceso a la fototeca.</li>
+      <li><strong>Fototeca (solo añadir)</strong>: se usa únicamente para guardar el resultado editado.</li>
+    </ul>
+
+    <h2>Compras</h2>
+    <p>La App ofrece una compra única opcional dentro de la app (Atelier Pro). Las compras y los códigos de canje los gestiona íntegramente Apple a través del App Store (StoreKit); la App no recopila ni recibe tu información de pago ni ningún dato personal de la transacción.</p>
+
+    <h2>Privacidad de los niños</h2>
+    <p>Como la App no recopila ningún dato de usuario, es segura para todos los usuarios, incluidos los niños.</p>
+
+    <h2>Cambios en esta política</h2>
+    <p>Esta política puede actualizarse cuando sea necesario. Los cambios importantes se anunciarán en esta página.</p>
+
+    <h2>Contacto</h2>
+    <p>Si tienes preguntas, escribe a <a href="mailto:contact@glspace.co.jp">contact@glspace.co.jp</a>.</p>
+</div>
+
+<div class="langsep" id="it"><span>Italiano</span></div>
+<div lang="it">
+
+    <p class="dtitle">Informativa sulla privacy</p>
+    <p class="updated" style="margin-bottom:1.4em;">Ultimo aggiornamento: 17 settembre 2026</p>
+
+    <p>Atelier (l’“App”) esegue tutte le modifiche alle foto <strong>interamente sul tuo dispositivo (completamente offline)</strong>. L’App è progettata ponendo la tua privacy al primo posto.</p>
+
+    <h2>Informazioni che raccogliamo</h2>
+    <p>L’App <strong>non raccoglie, non trasmette e non memorizza alcun dato dell’utente</strong>, comprese le informazioni di identificazione personale. L’App <strong>non usa la rete per le modifiche</strong>; comunica solo con l’App Store per gli acquisti in-app (visualizzazione del prezzo, acquisto, ripristino e verifica dello stato dell’acquisto). Non sono presenti analisi, pubblicità, SDK di terze parti né account utente.</p>
+
+    <h2>Foto</h2>
+    <p>Le foto che scegli vengono elaborate <strong>solo sul tuo dispositivo</strong> tramite i framework di Apple sul dispositivo (Vision, Core Image) e non vengono mai inviate altrove. Funzioni come “Ricomposizione AI” vengono eseguite interamente sul dispositivo; <strong>non vengono usati server né AI di terze parti</strong>. Quando salvi un’immagine modificata, l’App usa l’accesso <strong>in sola aggiunta</strong> alla libreria foto per scrivere il nuovo file. Non legge, non modifica e non elimina le foto esistenti. I file che importi (come LUT .cube o logo) vengono conservati solo nell’app e non vengono mai caricati.</p>
+
+    <h2>Dati del volto</h2>
+    <p>Alcune funzioni di modifica facoltative (Bellezza/Ritocco, Trucco e la “Ricomposizione AI” che tiene conto dei volti) usano il framework Vision di Apple sul dispositivo per rilevare la posizione dei volti e dei punti di riferimento del viso (come la posizione di occhi, bocca e contorno del viso) nella foto che stai modificando. Ciò serve esclusivamente ad applicare l’effetto selezionato alle zone corrette del viso e a suggerire un taglio. <strong>Nessun dato del volto viene raccolto, memorizzato, trasmesso o condiviso.</strong> L’App non esegue il riconoscimento o l’identificazione facciale, non crea alcun modello biometrico o impronta del volto e non usa mai la rete per il rilevamento dei volti. Tutto il rilevamento dei volti avviene nella memoria del dispositivo durante la modifica e viene eliminato immediatamente al termine; nulla viene mai scritto su disco o inviato ad Apple, a noi o a terze parti. Periodo di conservazione: nessuno.</p>
+
+    <h2>Autorizzazioni</h2>
+    <ul>
+      <li><strong>Scelta delle foto</strong>: usa il selettore di foto del sistema (PHPicker), quindi non è richiesta alcuna autorizzazione di accesso alla libreria.</li>
+      <li><strong>Libreria foto (solo aggiunta)</strong>: usata esclusivamente per salvare il risultato modificato.</li>
+    </ul>
+
+    <h2>Acquisti</h2>
+    <p>L’App offre un acquisto in-app facoltativo una tantum (Atelier Pro). Gli acquisti e gli eventuali codici di riscatto sono gestiti interamente da Apple tramite l’App Store (StoreKit); l’App non raccoglie né riceve i tuoi dati di pagamento o alcun dato personale relativo alla transazione.</p>
+
+    <h2>Privacy dei minori</h2>
+    <p>Poiché l’App non raccoglie alcun dato dell’utente, è sicura per tutti gli utenti, compresi i minori.</p>
+
+    <h2>Modifiche alla presente informativa</h2>
+    <p>La presente informativa può essere aggiornata se necessario. Le modifiche significative verranno comunicate in questa pagina.</p>
+
+    <h2>Contatti</h2>
+    <p>Per domande, scrivi a <a href="mailto:contact@glspace.co.jp">contact@glspace.co.jp</a>.</p>
+</div>
+
+<div class="langsep" id="de"><span>Deutsch</span></div>
+<div lang="de">
+
+    <p class="dtitle">Datenschutzerklärung</p>
+    <p class="updated" style="margin-bottom:1.4em;">Zuletzt aktualisiert: 17. September 2026</p>
+
+    <p>Atelier (die „App“) führt die gesamte Fotobearbeitung <strong>vollständig auf deinem Gerät (komplett offline)</strong> durch. Bei der Entwicklung der App hatte der Schutz deiner Privatsphäre oberste Priorität.</p>
+
+    <h2>Informationen, die wir erfassen</h2>
+    <p>Die App <strong>erfasst, überträgt und speichert keinerlei Nutzerdaten</strong>, auch keine personenbezogenen Daten. Die App <strong>nutzt für die Bearbeitung kein Netzwerk</strong>; sie kommuniziert ausschließlich für In-App-Käufe mit dem App Store (Anzeige des Preises, Kauf, Wiederherstellung und Prüfung des Kaufstatus). Es gibt keine Analysen, keine Werbung, keine SDKs von Drittanbietern und keine Benutzerkonten.</p>
+
+    <h2>Fotos</h2>
+    <p>Von dir ausgewählte Fotos werden <strong>ausschließlich auf deinem Gerät</strong> mit Apples On-Device-Frameworks (Vision, Core Image) verarbeitet und niemals irgendwohin gesendet. Funktionen wie die „KI-Auto-Komposition“ laufen vollständig auf dem Gerät; es gibt <strong>keine serverseitige KI und keine KI von Drittanbietern</strong>. Wenn du ein bearbeitetes Bild sicherst, nutzt die App einen Zugriff auf deine Fotomediathek, der <strong>nur das Hinzufügen</strong> erlaubt, um die neue Datei zu schreiben. Deine vorhandenen Fotos werden von ihr weder gelesen noch verändert oder gelöscht. Von dir importierte Dateien (z. B. .cube-LUTs oder Logos) werden nur in der App gespeichert und niemals hochgeladen.</p>
+
+    <h2>Gesichtsdaten</h2>
+    <p>Einige optionale Bearbeitungsfunktionen – Beauty/Retusche, Make-up und die gesichtsbezogene „KI-Auto-Komposition“ – nutzen Apples Vision-Framework auf dem Gerät, um in dem Foto, das du gerade bearbeitest, die Position von Gesichtern und Gesichtsmerkmalen (etwa die Lage von Augen, Mund und Gesichtskontur) zu ermitteln. Dies dient ausschließlich dazu, den von dir gewählten Effekt auf die richtigen Gesichtsbereiche anzuwenden und einen Ausschnitt vorzuschlagen. <strong>Es werden keine Gesichtsdaten erfasst, gespeichert, übertragen oder weitergegeben.</strong> Die App führt keine Gesichtserkennung im Sinne einer Wiedererkennung oder Identifizierung von Personen durch, erstellt keine biometrischen Vorlagen oder Gesichtsabdrücke und nutzt für die Gesichtsdetektion niemals das Netzwerk. Die gesamte Gesichtsdetektion läuft während der Bearbeitung im Arbeitsspeicher des Geräts und wird sofort verworfen, wenn du fertig bist; nichts davon wird jemals dauerhaft gespeichert oder an Apple, uns oder Dritte gesendet. Aufbewahrungsdauer: keine.</p>
+
+    <h2>Berechtigungen</h2>
+    <ul>
+      <li><strong>Fotos auswählen</strong>: Verwendet die Fotoauswahl des Systems (PHPicker), daher ist keine Berechtigung für den Zugriff auf die Mediathek erforderlich.</li>
+      <li><strong>Fotomediathek (nur hinzufügen)</strong>: Wird ausschließlich zum Sichern deines bearbeiteten Ergebnisses verwendet.</li>
+    </ul>
+
+    <h2>Käufe</h2>
+    <p>Die App bietet einen optionalen einmaligen In-App-Kauf (Atelier Pro) an. Käufe und etwaige Einlösecodes werden vollständig von Apple über den App Store (StoreKit) abgewickelt; die App erfasst oder erhält weder deine Zahlungsinformationen noch sonstige personenbezogene Daten aus der Transaktion.</p>
+
+    <h2>Datenschutz bei Kindern</h2>
+    <p>Da die App keine Nutzerdaten erfasst, ist sie für alle Nutzer sicher, auch für Kinder.</p>
+
+    <h2>Änderungen dieser Datenschutzerklärung</h2>
+    <p>Diese Datenschutzerklärung kann bei Bedarf aktualisiert werden. Wesentliche Änderungen werden auf dieser Seite bekannt gegeben.</p>
+
+    <h2>Kontakt</h2>
+    <p>Bei Fragen wende dich an <a href="mailto:contact@glspace.co.jp">contact@glspace.co.jp</a>.</p>
+</div>
   </div>
 </main>
 

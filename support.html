@@ -77,6 +77,16 @@
   .foot .cp{ color:var(--text-faint); font-size:12.5px; }
   @media (max-width:520px){ .brand .sub{ display:none; } .back span{ display:none; } .back{ padding:8px 11px; } .contact .cta{ width:100%; text-align:center; } }
   @media (prefers-reduced-motion:reduce){ *{ animation:none!important; scroll-behavior:auto!important; } }
+  .lang-index{ display:flex; flex-wrap:wrap; gap:6px 16px; margin:18px 0 0; font-size:13px; }
+  .lang-index a{ color:var(--text-dim); text-decoration:none; border-bottom:1px solid var(--hair); padding-bottom:1px; }
+  .lang-index a:hover{ color:var(--text); border-bottom-color:var(--text); }
+  .langsep[id], h1[id]{ scroll-margin-top:84px; }
+  /* 本文は Noto Sans JP（谚文が無い）なので、韓国語の区間だけ字体を替える。keep-all = 語の途中で折らない */
+  /* 見出し（.dtitle・.faq h2 など）は var(--font-display) を使うので、変数ごと差し替える（* で上書きすると .faq h2 に負ける） */
+  [lang="ko"]{ --font-body:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    --font-display:'Manrope',"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    font-family:var(--font-body); word-break:keep-all; }
+  [lang="fr"],[lang="es"],[lang="it"],[lang="de"]{ overflow-wrap:break-word; hyphens:auto; }
 </style>
 </head>
 <body>
@@ -97,8 +107,9 @@
 
 <main class="wrap">
   <div class="eyebrow"><span class="dot"></span>サポート / Support</div>
-  <h1>サポート</h1>
+  <h1 id="ja">サポート</h1>
   <p class="lead">Atelier をご利用いただきありがとうございます。ご質問・ご要望・不具合のご連絡は、メールでお気軽にどうぞ。</p>
+  <nav class="lang-index" aria-label="Language"><a href="#ja" lang="ja">日本語</a><a href="#en" lang="en">English</a><a href="#ko" lang="ko">한국어</a><a href="#fr" lang="fr">Français</a><a href="#es" lang="es">Español</a><a href="#it" lang="it">Italiano</a><a href="#de" lang="de">Deutsch</a></nav>
 
   <div class="contact">
     <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
@@ -116,12 +127,12 @@
       <div class="a">はい。すべての処理は端末内で行われ、写真が外部に送信されることはありません。編集の処理では通信しません。本アプリが通信するのは、アプリ内課金で App Store とやりとりするとき（価格の表示、購入・復元、購入状態の確認）だけです。</div>
     </div>
     <div class="qa">
-      <div class="q">「AI構図」は何を使っていますか？</div>
+      <div class="q">「AI おまかせ構図」は何を使っていますか？</div>
       <div class="a">Apple の端末内 Vision（画像の美的評価・被写体・地平線の検出など）を使用します。サーバーや第三者のAIは使いません。</div>
     </div>
     <div class="qa">
       <div class="q">対応言語は？</div>
-      <div class="a">日本語・英語・簡体字中国語。アプリ内（設定）でいつでも切り替えられます。</div>
+      <div class="a">日本語・英語・簡体字中国語・繁体字中国語・韓国語・フランス語・スペイン語・イタリア語・ドイツ語。アプリ内（設定）でいつでも切り替えられます。</div>
     </div>
     <div class="qa">
       <div class="q">編集した写真はどこに保存されますか？</div>
@@ -133,7 +144,7 @@
     </div>
   </section>
 
-  <div class="langsep"><span>English</span></div>
+  <div class="langsep" id="en"><span>English</span></div>
 
   <section class="faq" style="margin-top:0;">
     <p class="lead" style="margin-bottom:24px;">Thank you for using Atelier. For questions, feedback, or bug reports, please email us at <a href="mailto:contact@glspace.co.jp" style="color:var(--text);border-bottom:1px solid rgba(244,245,248,.34);text-decoration:none;">contact@glspace.co.jp</a>.</p>
@@ -143,12 +154,12 @@
       <div class="a">Yes. All processing runs on-device and your photos are never sent off the device. Editing never uses the network; the App only communicates with the App Store for in-app purchases (showing the price, purchasing, restoring, and checking purchase status).</div>
     </div>
     <div class="qa">
-      <div class="q">What powers “AI Compose”?</div>
+      <div class="q">What powers “AI auto-recompose”?</div>
       <div class="a">Apple’s on-device Vision (image aesthetics scoring, subject and horizon detection, etc.). No servers and no third-party AI are used.</div>
     </div>
     <div class="qa">
       <div class="q">Which languages are supported?</div>
-      <div class="a">Japanese, English, and Simplified Chinese — switchable anytime in Settings.</div>
+      <div class="a">Japanese, English, Simplified Chinese, Traditional Chinese, Korean, French, Spanish, Italian, and German — switchable anytime in Settings.</div>
     </div>
     <div class="qa">
       <div class="q">Where are edited photos saved?</div>
@@ -159,6 +170,152 @@
       <div class="a">iPhone and iPad (iOS and iPadOS 18 and later).</div>
     </div>
   </section>
+
+
+<div class="langsep" id="ko"><span>한국어</span></div>
+<div lang="ko">
+
+  <section class="faq" style="margin-top:0;">
+    <p class="lead" style="margin-bottom:24px;">Atelier를 이용해 주셔서 감사합니다. 질문, 피드백 또는 버그 신고는 <a href="mailto:contact@glspace.co.jp" style="color:var(--text);border-bottom:1px solid rgba(244,245,248,.34);text-decoration:none;">contact@glspace.co.jp</a>로 이메일을 보내 주세요.</p>
+    <h2>자주 묻는 질문</h2>
+    <div class="qa">
+      <div class="q">오프라인에서도 편집할 수 있나요?</div>
+      <div class="a">네. 모든 처리는 기기에서 실행되며 사진은 기기 밖으로 전송되지 않습니다. 편집에는 네트워크를 사용하지 않으며, 앱은 앱 내 구입(가격 표시, 구입, 복원, 구입 상태 확인)을 위해서만 App Store와 통신합니다.</div>
+    </div>
+    <div class="qa">
+      <div class="q">“AI 자동 구도”는 어떤 기술로 작동하나요?</div>
+      <div class="a">Apple의 기기 내 Vision(이미지 미적 평가, 피사체 및 수평선 감지 등)을 사용합니다. 서버나 타사 AI는 사용하지 않습니다.</div>
+    </div>
+    <div class="qa">
+      <div class="q">어떤 언어를 지원하나요?</div>
+      <div class="a">일본어, 영어, 중국어 간체, 중국어 번체, 한국어, 프랑스어, 스페인어, 이탈리아어, 독일어를 지원하며, 앱 내 설정에서 언제든지 전환할 수 있습니다.</div>
+    </div>
+    <div class="qa">
+      <div class="q">편집한 사진은 어디에 저장되나요?</div>
+      <div class="a">“내보내기”를 사용하면 선택한 형식, 크기, 품질로 새 파일이 카메라 롤에 저장됩니다. 원본 사진은 수정되지 않습니다.</div>
+    </div>
+    <div class="qa">
+      <div class="q">지원되는 기기는 무엇인가요?</div>
+      <div class="a">iPhone 및 iPad(iOS 및 iPadOS 18 이상).</div>
+    </div>
+  </section>
+</div>
+
+<div class="langsep" id="fr"><span>Français</span></div>
+<div lang="fr">
+
+  <section class="faq" style="margin-top:0;">
+    <p class="lead" style="margin-bottom:24px;">Merci d’utiliser Atelier. Pour toute question, remarque ou signalement de bug, écrivez-nous à <a href="mailto:contact@glspace.co.jp" style="color:var(--text);border-bottom:1px solid rgba(244,245,248,.34);text-decoration:none;">contact@glspace.co.jp</a>.</p>
+    <h2>FAQ</h2>
+    <div class="qa">
+      <div class="q">L’édition fonctionne-t-elle hors ligne ?</div>
+      <div class="a">Oui. Tout le traitement s’effectue sur l’appareil et vos photos ne quittent jamais l’appareil. L’édition n’utilise jamais le réseau ; l’App communique uniquement avec l’App Store pour les achats intégrés (affichage du prix, achat, restauration et vérification de l’état de l’achat).</div>
+    </div>
+    <div class="qa">
+      <div class="q">Sur quoi repose la « Recomposition auto IA » ?</div>
+      <div class="a">Sur Vision d’Apple, exécuté sur l’appareil (évaluation esthétique de l’image, détection du sujet et de l’horizon, etc.). Aucun serveur ni aucune IA tierce n’est utilisé.</div>
+    </div>
+    <div class="qa">
+      <div class="q">Quelles langues sont prises en charge ?</div>
+      <div class="a">Japonais, anglais, chinois simplifié, chinois traditionnel, coréen, français, espagnol, italien et allemand — modifiable à tout moment dans les Paramètres.</div>
+    </div>
+    <div class="qa">
+      <div class="q">Où sont enregistrées les photos retouchées ?</div>
+      <div class="a">Utilisez « Exporter » pour enregistrer un nouveau fichier dans votre photothèque, avec le format, la taille et la qualité de votre choix. Votre photo d’origine n’est jamais modifiée.</div>
+    </div>
+    <div class="qa">
+      <div class="q">Appareils pris en charge ?</div>
+      <div class="a">iPhone et iPad (iOS et iPadOS 18 ou version ultérieure).</div>
+    </div>
+  </section>
+</div>
+
+<div class="langsep" id="es"><span>Español</span></div>
+<div lang="es">
+
+  <section class="faq" style="margin-top:0;">
+    <p class="lead" style="margin-bottom:24px;">Gracias por usar Atelier. Si tienes preguntas, comentarios o quieres informar de un error, escríbenos a <a href="mailto:contact@glspace.co.jp" style="color:var(--text);border-bottom:1px solid rgba(244,245,248,.34);text-decoration:none;">contact@glspace.co.jp</a>.</p>
+    <h2>Preguntas frecuentes</h2>
+    <div class="qa">
+      <div class="q">¿La edición funciona sin conexión?</div>
+      <div class="a">Sí. Todo el procesamiento se ejecuta en el dispositivo y tus fotos nunca salen de él. La edición nunca usa la red; la App solo se comunica con el App Store para las compras dentro de la app (mostrar el precio, comprar, restaurar y comprobar el estado de la compra).</div>
+    </div>
+    <div class="qa">
+      <div class="q">¿Qué tecnología usa “Reencuadre con IA”?</div>
+      <div class="a">Vision de Apple en el dispositivo (evaluación estética de imágenes, detección del sujeto y del horizonte, etc.). No se usan servidores ni IA de terceros.</div>
+    </div>
+    <div class="qa">
+      <div class="q">¿Qué idiomas se admiten?</div>
+      <div class="a">Japonés, inglés, chino simplificado, chino tradicional, coreano, francés, español, italiano y alemán; puedes cambiarlo cuando quieras en Configuración.</div>
+    </div>
+    <div class="qa">
+      <div class="q">¿Dónde se guardan las fotos editadas?</div>
+      <div class="a">Usa “Exportar” para guardar un archivo nuevo en tu fototeca con el formato, el tamaño y la calidad que elijas. Tu foto original nunca se modifica.</div>
+    </div>
+    <div class="qa">
+      <div class="q">¿Qué dispositivos son compatibles?</div>
+      <div class="a">iPhone y iPad (iOS y iPadOS 18 o posterior).</div>
+    </div>
+  </section>
+</div>
+
+<div class="langsep" id="it"><span>Italiano</span></div>
+<div lang="it">
+
+  <section class="faq" style="margin-top:0;">
+    <p class="lead" style="margin-bottom:24px;">Grazie di usare Atelier. Per domande, feedback o segnalazioni di bug, scrivici a <a href="mailto:contact@glspace.co.jp" style="color:var(--text);border-bottom:1px solid rgba(244,245,248,.34);text-decoration:none;">contact@glspace.co.jp</a>.</p>
+    <h2>FAQ</h2>
+    <div class="qa">
+      <div class="q">Le modifiche funzionano offline?</div>
+      <div class="a">Sì. Tutta l’elaborazione avviene sul dispositivo e le tue foto non vengono mai inviate fuori dal dispositivo. Le modifiche non usano mai la rete; l’App comunica solo con l’App Store per gli acquisti in-app (visualizzazione del prezzo, acquisto, ripristino e verifica dello stato dell’acquisto).</div>
+    </div>
+    <div class="qa">
+      <div class="q">Su cosa si basa la “Ricomposizione AI”?</div>
+      <div class="a">Su Vision di Apple sul dispositivo (valutazione estetica delle immagini, rilevamento di soggetto e orizzonte, ecc.). Non vengono usati server né AI di terze parti.</div>
+    </div>
+    <div class="qa">
+      <div class="q">Quali lingue sono supportate?</div>
+      <div class="a">Giapponese, inglese, cinese semplificato, cinese tradizionale, coreano, francese, spagnolo, italiano e tedesco, modificabili in qualsiasi momento nelle impostazioni dell’app.</div>
+    </div>
+    <div class="qa">
+      <div class="q">Dove vengono salvate le foto modificate?</div>
+      <div class="a">Usa “Esporta” per salvare un nuovo file nel rullino con il formato, le dimensioni e la qualità che preferisci. La foto originale non viene mai modificata.</div>
+    </div>
+    <div class="qa">
+      <div class="q">Dispositivi supportati?</div>
+      <div class="a">iPhone e iPad (iOS e iPadOS 18 o versioni successive).</div>
+    </div>
+  </section>
+</div>
+
+<div class="langsep" id="de"><span>Deutsch</span></div>
+<div lang="de">
+
+  <section class="faq" style="margin-top:0;">
+    <p class="lead" style="margin-bottom:24px;">Danke, dass du Atelier verwendest. Bei Fragen, Feedback oder Fehlermeldungen schreib uns bitte eine E-Mail an <a href="mailto:contact@glspace.co.jp" style="color:var(--text);border-bottom:1px solid rgba(244,245,248,.34);text-decoration:none;">contact@glspace.co.jp</a>.</p>
+    <h2>FAQ</h2>
+    <div class="qa">
+      <div class="q">Funktioniert die Bearbeitung offline?</div>
+      <div class="a">Ja. Die gesamte Verarbeitung läuft auf dem Gerät, und deine Fotos verlassen es nie. Die Bearbeitung nutzt nie das Netzwerk; die App kommuniziert nur für In-App-Käufe mit dem App Store (Anzeige des Preises, Kauf, Wiederherstellung und Prüfung des Kaufstatus).</div>
+    </div>
+    <div class="qa">
+      <div class="q">Was steckt hinter der „KI-Auto-Komposition“?</div>
+      <div class="a">Apples Vision auf dem Gerät (ästhetische Bildbewertung, Motiv- und Horizonterkennung usw.). Es werden keine Server und keine KI von Drittanbietern verwendet.</div>
+    </div>
+    <div class="qa">
+      <div class="q">Welche Sprachen werden unterstützt?</div>
+      <div class="a">Japanisch, Englisch, vereinfachtes Chinesisch, traditionelles Chinesisch, Koreanisch, Französisch, Spanisch, Italienisch und Deutsch – jederzeit in den Einstellungen der App umschaltbar.</div>
+    </div>
+    <div class="qa">
+      <div class="q">Wo werden bearbeitete Fotos gesichert?</div>
+      <div class="a">Mit „Export“ sicherst du eine neue Datei in deiner Mediathek – mit dem gewählten Format, der gewählten Größe und Qualität. Dein Originalfoto wird nie verändert.</div>
+    </div>
+    <div class="qa">
+      <div class="q">Unterstützte Geräte?</div>
+      <div class="a">iPhone und iPad (iOS und iPadOS 18 oder neuer).</div>
+    </div>
+  </section>
+</div>
 </main>
 
 <footer class="foot">
